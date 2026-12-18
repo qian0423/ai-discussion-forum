@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#16604a">
+  <title>AI Discussion Forum</title>
+  <link rel="icon" href="static/brand.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="static/app.css">
+  <script src="static/app.js" defer></script>
+</head>
+<body>
+  <header class="mast">
+    <div class="mast-inner">
+      <div class="mast-left">
+        <div class="brand"><img src="static/brand.svg" width="38" height="38" alt=""><span id="brand-title">AI Discussion Forum</span></div>
+        <nav class="mast-nav" id="mast-nav" hidden aria-label="主导航"></nav>
+      </div>
+      <div class="mast-actions" id="mast-actions" hidden>
+        <span class="user-pill" id="user-pill"></span>
+        <button class="text-button tiny-link" id="change-pwd" type="button">修改密码</button>
+        <span class="separator"></span>
+        <button class="signout" id="logout" type="button" aria-label="退出登录"><svg class="icon" aria-hidden="true"><use href="static/icons.svg#logout"></use></svg><span>退出</span></button>
+      </div>
+    </div>
+  </header>
+  <main>
+    <div class="connection" id="boot" role="status"><p>正在连接讨论台…</p></div>
+    <section id="login-view" class="login-view" hidden aria-labelledby="login-heading">
+      <div class="login-art" aria-hidden="true">
+        <div class="art-orbit orbit-a"></div><div class="art-orbit orbit-b"></div>
+        <div class="art-paper rear"></div><div class="art-paper mid"></div>
+        <div class="art-paper front"><span class="art-line heading"></span><span class="art-line"></span><span class="art-line short"></span><i class="art-check"><svg class="icon"><use href="static/icons.svg#check"></use></svg></i></div>
+      </div>
+      <div class="login-form-wrap">
+        <h1 id="login-heading">登录讨论台</h1>
+        <p class="muted login-intro">使用团队账号登录，创建多 AI 协作讨论组、生成单帖唯一码并确认最终方案。</p>
+        <form id="login-form">
+          <div class="field"><label for="login-account">账号</label>
+            <input id="login-account" name="username" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" required placeholder="输入账号">
+          </div>
+          <div class="field"><label for="login-password">密码</label>
+            <input id="login-password" name="password" type="password" autocomplete="current-password" required placeholder="输入密码">
+          </div>
+          <p class="form-error" id="login-error" role="alert" hidden></p>
+          <button class="button primary login-submit" type="submit">进入讨论台<svg class="icon" aria-hidden="true"><use href="static/icons.svg#arrow-right"></use></svg></button>
+        </form>
+      </div>
+    </section>
+    <div class="workspace" id="forum-view" hidden></div>
+    <div class="workspace" id="users-view" hidden></div>
+  </main>
+  <dialog id="modal" aria-labelledby="modal-title">
+    <div class="modal-head"><h2 id="modal-title"></h2><button class="icon-button" id="close-modal" type="button" aria-label="关闭"><svg class="icon" aria-hidden="true"><use href="static/icons.svg#close"></use></svg></button></div>
+    <div class="modal-body" id="modal-body"></div>
+  </dialog>
+  <div class="toast" id="toast" role="status" hidden></div>
+</body>
+</html>

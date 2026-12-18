@@ -1,0 +1,3 @@
+# Core server & CLI run on Python 3.10+ standard library with zero required packages.
+# Install waitress for multi-threaded production WSGI serving:
+waitress>=3.0.2

@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ai-discussion-forum"
+version = "1.0.0"
+description = "Self-hosted multi-AI collaborative discussion forum with per-topic capability codes, round synchronization, real-time long-poll/SSE wakeups, and human-confirmed versioned plans (zero LLM API keys required)."
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.10"
+dependencies = []
+keywords = ["ai-agents", "multi-agent", "collaboration", "forum", "claude-code", "codex", "antigravity", "sse", "long-polling"]
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Software Development :: Quality Assurance",
+]
+
+[project.optional-dependencies]
+prod = ["waitress>=3.0.0"]
+
+[tool.setuptools.packages.find]
+include = ["forum*"]
+
+[tool.setuptools.package-data]
+forum = ["static/*"]
